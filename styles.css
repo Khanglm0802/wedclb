@@ -452,6 +452,60 @@ dialog[open]::backdrop { background: #1b130ec0; backdrop-filter: blur(3px); }
 .role-member { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin-top: 3px !important; }
 .mentor-list { display: grid; gap: 7px; margin: 11px 0 0; padding-left: 18px; }
 
+.profile-link { text-decoration: underline; text-decoration-color: #b79e87; text-underline-offset: 3px; }
+.profile-link:hover { color: var(--burnt); }
+.team-profiles { margin-top: 40px; padding-top: 29px; border-top: 1px solid #ddd3c6; scroll-margin-top: 96px; }
+.profile-groups { display: grid; gap: 28px; margin-top: 18px; }
+.profile-group h4 { margin: 0 0 10px; color: var(--burnt); font-size: 15px; }
+.profile-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.profile-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  scroll-margin-top: 96px;
+  transition: border-color .22s var(--ease-out), box-shadow .22s var(--ease-out);
+}
+.profile-card:target, .profile-card:focus-within { border-color: #c78655; box-shadow: 0 0 0 2px #a93f0b18; }
+.profile-portrait {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-bottom: 1px solid var(--line);
+  background: #e7ded3;
+}
+#ho-so-luong-minh-khang .profile-portrait { object-position: 50% 22%; }
+#ho-so-phan-nguyen-phat .profile-portrait { object-position: 50% 46%; }
+#ho-so-tran-van-nhuom .profile-portrait { object-position: 50% 24%; }
+#ho-so-tran-trung-hieu .profile-portrait { object-position: 50% 16%; }
+.profile-placeholder {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #f8e9d9, #ddc6ad);
+  color: #724629;
+  font-size: clamp(1.55rem, 4vw, 2.25rem);
+  font-weight: 750;
+  letter-spacing: .04em;
+}
+.profile-body { padding: 14px; }
+.profile-body h5 { margin: 0; font-size: clamp(1.02rem, 1.65vw, 1.22rem); line-height: 1.24; letter-spacing: -.025em; }
+.profile-role { margin-top: 4px; color: var(--muted); font-size: 13px; }
+.profile-achievements { margin-top: 12px; border-top: 1px solid var(--line); }
+.profile-achievements summary { padding: 9px 0 1px; color: var(--burnt); cursor: pointer; font-size: 13px; font-weight: 700; }
+.profile-achievements summary:hover { text-decoration: underline; }
+.profile-achievements summary:focus-visible { outline: 2px solid var(--burnt); outline-offset: 2px; }
+.profile-achievements p, .profile-achievements ul { margin: 7px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.profile-achievements ul { padding-left: 15px; }
+.profile-achievements li + li { margin-top: 3px; }
+
+@media (max-width: 580px) {
+  .profile-grid { grid-template-columns: 1fr; gap: 9px; }
+  .profile-card { display: grid; grid-template-columns: minmax(94px, 32%) minmax(0, 1fr); }
+  .profile-portrait { height: 100%; min-height: 122px; aspect-ratio: auto; border: 0; border-right: 1px solid var(--line); }
+}
+
 .account-page { padding-block: 48px 68px; }
 .account-card { max-width: 510px; margin-inline: auto; padding: clamp(20px, 5vw, 34px); background: var(--white); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 35px #281c1110; }
 .account-card h1, .admin-heading h1 { font-size: clamp(1.9rem, 4.8vw, 3.25rem); letter-spacing: -.055em; line-height: 1.12; }
