@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181511">
+  <meta name="description" content="Khám phá sản phẩm hoàn thiện của Câu lạc bộ Vi mạch BTEC và danh mục linh kiện thực hành.">
+  <title>Cửa hàng Vi mạch BTEC · BTEC IC Club</title>
+  <link rel="icon" href="assets/btec-ic-logo.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="account-icon.js" defer></script>
+  <script src="catalog.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body id="trang-chu">
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="icon-bag" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-back" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="icon-up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+    <symbol id="icon-chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/><rect x="9" y="9" width="6" height="6" rx="1"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.8 4.7a5.3 5.3 0 0 0-7.5 0L12 6l-1.3-1.3a5.3 5.3 0 1 0-7.5 7.5L12 21l8.8-8.8a5.3 5.3 0 0 0 0-7.5Z"/></symbol>
+    <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#noi-dung">Đến nội dung chính</a>
+  <div class="location-bar">
+    <div class="container location-content">
+      <a class="location-link" href="index.html#dia-chi"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg>BTEC FPT · Cần Thơ</a>
+      <span class="location-note">Cửa hàng thực hành điện tử</span>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="index.html" aria-label="Vi mạch BTEC, trang chủ">
+        <img src="assets/btec-ic-logo.png" alt="" width="60" height="45">
+        <span class="brand-text"><strong>Vi mạch BTEC</strong><span>BTEC IC CLUB</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="index.html">Trang chủ</a>
+        <a href="san-pham.html" aria-current="page">Cửa hàng</a>
+        <a href="ho-tro-ky-thuat.html">Hỗ trợ kỹ thuật</a>
+        <a href="dat-lam-rieng.html">Đặt làm riêng</a>
+        <a href="tai-khoan.html">Tài khoản</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-button" id="search-toggle" aria-label="Đến ô tìm sản phẩm" aria-controls="search-input">
+          <svg class="icon"><use href="#icon-search"></use></svg>
+        </button>
+        <button type="button" class="cart-toggle" id="cart-toggle">
+          <svg class="icon"><use href="#icon-bag"></use></svg><span class="cart-label">Giỏ hàng</span><span class="cart-count" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="noi-dung">
+    <section class="hero hero-compact" aria-labelledby="hero-title">
+      <div class="hero-image"></div>
+      <div class="container hero-content">
+        <p class="hero-eyebrow"><svg class="icon" aria-hidden="true"><use href="#icon-chip"></use></svg>BTEC IC Club · Cần Thơ</p>
+        <h1 id="hero-title">Cửa hàng <em>BTEC IC Club</em></h1>
+        <p class="hero-description">Khám phá sản phẩm hoàn thiện của CLB và các linh kiện, bộ kit dành cho thực hành điện tử.</p>
+        <a class="button button-orange hero-link" href="#san-pham">Khám phá sản phẩm<svg class="icon"><use href="#icon-arrow"></use></svg></a>
+      </div>
+    </section>
+
+    <section class="catalog container" id="san-pham" aria-labelledby="catalog-title">
+      <div class="catalog-heading">
+        <div>
+        <h2 id="catalog-title" tabindex="-1">Sản phẩm</h2>
+          <p id="catalog-description"></p>
+        </div>
+        <div class="catalog-options">
+          <form class="catalog-search" id="search-form" role="search">
+            <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+            <label class="sr-only" for="search-input">Tìm sản phẩm</label>
+            <input id="search-input" type="search" placeholder="Tìm sản phẩm…" autocomplete="off">
+          </form>
+          <div class="sort-control">
+            <label class="sr-only" for="sort">Sắp xếp sản phẩm</label>
+            <select id="sort">
+              <option value="featured">Sắp xếp mặc định</option>
+              <option value="price-up">Giá thấp đến cao</option>
+              <option value="price-down">Giá cao đến thấp</option>
+              <option value="name">Tên A–Z</option>
+            </select>
+            <svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+          </div>
+        </div>
+      </div>
+      <div class="catalog-controls">
+        <div class="filters" id="filters" role="group" aria-label="Danh mục sản phẩm"></div>
+        <span class="results-count" id="results-count" aria-live="polite"></span>
+      </div>
+      <div class="search-result" id="search-result" hidden>
+        <span id="search-summary"></span>
+        <button type="button" class="text-button" id="clear-search">Xóa tìm kiếm</button>
+      </div>
+      <div class="catalog-grid" id="catalog-grid"></div>
+      <noscript><p class="empty-catalog">Bật JavaScript trong trình duyệt để xem sản phẩm và sử dụng giỏ hàng.</p></noscript>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div>
+        <strong>BTEC IC Club</strong>
+        <span>Câu lạc bộ Vi mạch BTEC · Cần Thơ</span>
+        <span class="footer-contacts">Liên hệ: Trưởng CLB <a href="tel:0704795475">0704795475</a> · Phó CLB <a href="tel:0911958469">0911958469</a></span>
+      </div>
+      <a href="#trang-chu">Về đầu trang <svg class="icon"><use href="#icon-up-right"></use></svg></a>
+    </div>
+  </footer>
+
+  <dialog class="product-dialog" id="product-dialog" aria-labelledby="product-title">
+    <div class="product-dialog-inner">
+      <button type="button" class="icon-button close-product" data-close="product-dialog" aria-label="Đóng chi tiết sản phẩm">
+        <svg class="icon"><use href="#icon-close"></use></svg>
+      </button>
+      <div id="product-detail"></div>
+    </div>
+  </dialog>
+  <dialog class="image-dialog" id="image-dialog" aria-labelledby="image-title">
+    <div class="image-dialog-inner">
+      <header class="image-dialog-header">
+        <h2 id="image-title"></h2>
+        <button type="button" class="icon-button" data-close="image-dialog" aria-label="Đóng ảnh phóng to">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+        </button>
+      </header>
+      <div class="image-preview" id="image-preview"></div>
+    </div>
+  </dialog>
+  <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+    <div class="cart-inner">
+      <header class="cart-header">
+        <h2 id="cart-title" tabindex="-1">Giỏ hàng</h2>
+        <button type="button" class="icon-button" data-close="cart-dialog" aria-label="Đóng giỏ hàng">
+          <svg class="icon"><use href="#icon-close"></use></svg>
+        </button>
+      </header>
+      <div id="cart-content" class="cart-content"></div>
+    </div>
+  </dialog>
+  <template id="checkout-template">
+    <form class="checkout-form" id="checkout-form">
+      <button class="text-button back-button" type="button" id="checkout-back" data-cart-view="cart"><svg class="icon"><use href="#icon-back"></use></svg><span id="checkout-back-label">Quay lại giỏ hàng</span></button>
+      <div class="checkout-summary" id="checkout-summary"></div>
+      <p class="checkout-note" id="checkout-intro">Điền thông tin và địa chỉ nhận hàng để lên đơn trực tiếp cho CLB.</p>
+      <div class="form-field"><label for="order-name">Họ và tên người nhận</label><input id="order-name" name="name" autocomplete="name" required maxlength="100" placeholder="Ví dụ Nguyễn Văn A"></div>
+      <div class="form-field"><label for="order-phone">Số điện thoại liên hệ</label><input id="order-phone" name="phone" type="tel" autocomplete="tel" required maxlength="25" aria-describedby="phone-hint" placeholder="0901234567"><small id="phone-hint">CLB sẽ gọi hoặc nhắn Zalo xác nhận đơn qua số này</small></div>
+      <div class="form-field">
+        <label id="delivery-label">Hình thức nhận hàng</label>
+        <input type="hidden" name="delivery" id="order-delivery" value="shipping">
+        <div class="delivery-switch" role="group" aria-labelledby="delivery-label">
+          <button type="button" class="filter" data-delivery-mode="shipping" aria-pressed="true">Giao tận nơi</button>
+          <button type="button" class="filter" data-delivery-mode="pickup" aria-pressed="false">Nhận tại CLB</button>
+        </div>
+      </div>
+      <div class="form-field" id="address-field">
+        <label for="order-address">Địa chỉ nhận hàng</label>
+        <textarea id="order-address" name="address" rows="2" required maxlength="300" autocomplete="street-address" placeholder="Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành…"></textarea>
+      </div>
+      <p class="pickup-hint" id="pickup-hint" hidden>Nhận trực tiếp tại cơ sở <strong>BTEC FPT Cần Thơ</strong> (Đường số 22, P. Cái Răng, TP. Cần Thơ).</p>
+      <div class="form-field"><label for="order-note">Ghi chú <span>(không bắt buộc)</span></label><textarea id="order-note" name="note" rows="2" maxlength="500" placeholder="Ví dụ giao giờ hành chính, gọi trước khi giao…"></textarea></div>
+      <div class="cart-total"><span>Tổng tạm tính</span><strong id="checkout-total"></strong></div>
+      <button type="submit" class="button button-orange wide-button" id="checkout-submit">Đặt mua ngay<svg class="icon"><use href="#icon-arrow"></use></svg></button>
+      <p class="account-status" id="checkout-status" role="status"></p>
+    </form>
+  </template>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

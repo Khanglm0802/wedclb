@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181511">
+  <title>Yêu cầu sản phẩm cá nhân · BTEC IC Club</title>
+  <link rel="icon" href="assets/btec-ic-logo.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="account-icon.js" defer></script>
+  <script src="request-thread.js" defer></script>
+  <script src="dat-lam-rieng.js" defer></script>
+</head>
+<body id="trang-chu">
+  <a class="skip-link" href="#noi-dung">Đến nội dung chính</a>
+  <div class="location-bar"><div class="container location-content"><a class="location-link" href="index.html#dia-chi">BTEC FPT · Cần Thơ</a><span>BTEC IC Club</span></div></div>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="index.html" aria-label="Vi mạch BTEC, trang chủ">
+        <img src="assets/btec-ic-logo.png" alt="" width="60" height="45">
+        <span class="brand-text"><strong>Vi mạch BTEC</strong><span>BTEC IC CLUB</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="index.html">Trang chủ</a>
+        <a href="san-pham.html">Cửa hàng</a>
+        <a href="ho-tro-ky-thuat.html">Hỗ trợ kỹ thuật</a>
+        <a href="dat-lam-rieng.html" aria-current="page">Đặt làm riêng</a>
+        <a href="tai-khoan.html">Tài khoản</a>
+      </nav>
+    </div>
+  </header>
+  <main id="noi-dung">
+    <section class="hero hero-compact" aria-labelledby="custom-title">
+      <div class="hero-image"></div>
+      <div class="container hero-content">
+        <p class="hero-eyebrow">BTEC IC Club · Cần Thơ</p>
+        <h1 id="custom-title">Sản phẩm <em>làm riêng</em></h1>
+        <p class="hero-description">Gửi ý tưởng cho một sản phẩm mới hoặc yêu cầu đổi màu, khắc tên hay điều chỉnh kích thước cho mẫu có sẵn.</p>
+        <a class="button button-orange" href="#form-yeu-cau">Gửi yêu cầu</a>
+      </div>
+    </section>
+    <div class="container custom-workspace">
+      <section class="custom-guide" aria-labelledby="guide-title">
+        <h2 id="guide-title">Thông tin nên chuẩn bị</h2>
+        <ul class="activity-list">
+          <li>Tên sản phẩm hoặc đường dẫn mẫu bạn muốn đặt làm.</li>
+          <li>Màu, kích thước, nội dung khắc hoặc chức năng mong muốn.</li>
+          <li>Số lượng và thời gian cần nhận, nếu đã có dự kiến.</li>
+        </ul>
+        <p class="support-note">CLB sẽ xem yêu cầu và phản hồi về khả năng thực hiện hoặc báo giá trên trang theo dõi.</p>
+        <a class="support-topic-link" href="san-pham.html">Tham khảo mẫu có sẵn</a>
+        <a class="support-topic-link" href="theo-doi-yeu-cau.html">Xem yêu cầu của tôi</a>
+      </section>
+      <section class="support-request custom-request" id="form-yeu-cau" aria-labelledby="form-title">
+        <h2 id="form-title">Yêu cầu sản phẩm cá nhân</h2>
+        <noscript><p class="support-note">Bật JavaScript để gửi yêu cầu.</p></noscript>
+        <div id="custom-local" hidden>
+          <p class="support-note">Mở trang qua máy chủ website để gửi yêu cầu cho CLB.</p>
+          <a class="button button-orange" href="http://127.0.0.1:3000/dat-lam-rieng.html">Mở trang Đặt làm riêng</a>
+        </div>
+        <form id="custom-form" hidden>
+          <div class="custom-contact">
+            <div class="form-field"><label for="custom-name">Họ và tên</label><input id="custom-name" name="name" autocomplete="name" required maxlength="100"></div>
+            <div class="form-field"><label for="custom-email">Email liên hệ</label><input id="custom-email" name="email" type="email" autocomplete="email" required maxlength="254"></div>
+          </div>
+          <div class="form-field"><label for="custom-subject">Tên sản phẩm muốn đặt</label><input id="custom-subject" name="subject" required maxlength="120" placeholder="Ví dụ Móc khóa khắc tên"></div>
+          <div class="form-field"><label for="custom-quantity">Số lượng</label><input id="custom-quantity" name="quantity" type="number" inputmode="numeric" required min="1" max="999" step="1" value="1"></div>
+          <div class="form-field"><label for="custom-description">Mô tả yêu cầu</label><textarea id="custom-description" name="description" rows="5" required maxlength="1600" placeholder="Ví dụ màu cam, khắc tên ở mặt trước, cần nhận trước ngày…"></textarea></div>
+          <div class="form-field"><label for="custom-reference">Link ảnh hoặc mẫu tham khảo <span>(nếu có)</span></label><input id="custom-reference" name="reference" type="url" maxlength="500" placeholder="https://…"></div>
+          <button type="submit" class="button button-orange wide-button">Gửi yêu cầu cho CLB</button>
+        </form>
+        <div class="custom-confirmation" id="custom-confirmation" hidden>
+          <h3 id="custom-result-title" tabindex="-1">Đã nhận yêu cầu</h3>
+          <p>Mã yêu cầu của bạn là <strong id="custom-code"></strong>. Bạn có thể dùng mã này khi trao đổi với CLB.</p>
+          <p>Lưu liên kết theo dõi để đọc phản hồi hoặc nhắn lại cho CLB.</p>
+          <a class="button button-orange" id="custom-tracking" href="theo-doi-yeu-cau.html">Theo dõi và phản hồi</a>
+          <button type="button" class="button button-outline" id="custom-again">Gửi yêu cầu khác</button>
+        </div>
+        <p class="account-status" id="custom-status" role="status"></p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div>
+        <strong>BTEC IC Club</strong>
+        <span>Câu lạc bộ Vi mạch BTEC · Cần Thơ</span>
+        <span class="footer-contacts">Liên hệ: Trưởng CLB <a href="tel:0704795475">0704795475</a> · Phó CLB <a href="tel:0911958469">0911958469</a></span>
+      </div>
+      <a href="#trang-chu">Về đầu trang</a>
+    </div>
+  </footer>
+</body>
+</html>

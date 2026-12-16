@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181511">
+  <title>Tài khoản · BTEC IC Club</title>
+  <link rel="icon" href="assets/btec-ic-logo.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="account-icon.js" defer></script>
+  <script src="account.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#noi-dung">Đến nội dung chính</a>
+  <div class="location-bar"><div class="container location-content"><a class="location-link" href="index.html#dia-chi">BTEC FPT · Cần Thơ</a><span>BTEC IC Club</span></div></div>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="index.html" aria-label="Vi mạch BTEC, trang chủ">
+        <img src="assets/btec-ic-logo.png" alt="" width="60" height="45">
+        <span class="brand-text"><strong>Vi mạch BTEC</strong><span>BTEC IC CLUB</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="index.html">Trang chủ</a>
+        <a href="san-pham.html">Cửa hàng</a>
+        <a href="ho-tro-ky-thuat.html">Hỗ trợ kỹ thuật</a>
+        <a href="dat-lam-rieng.html">Đặt làm riêng</a>
+        <a href="tai-khoan.html" aria-current="page">Tài khoản</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container account-page" id="noi-dung">
+    <section class="account-card" aria-labelledby="account-title">
+      <h1 id="account-title">Tài khoản</h1>
+      <p class="support-note login-intro" id="login-intro" hidden>Đăng nhập hoặc tạo tài khoản để vào website BTEC IC Club.</p>
+      <p class="account-status" id="account-status" role="status"></p>
+      <noscript><p>Bật JavaScript để đăng nhập hoặc tạo tài khoản.</p></noscript>
+
+      <div id="account-local" hidden>
+        <p>Mở website qua máy chủ để đăng ký hoặc đăng nhập. Trên máy này, chạy tệp <strong>Chay-website.cmd</strong>, sau đó mở trang tài khoản bên dưới.</p>
+        <a class="button button-orange" href="http://127.0.0.1:3000/dang-nhap.html">Mở trang đăng nhập</a>
+      </div>
+
+      <div id="account-guest" hidden>
+        <div class="filters account-switch" role="group" aria-label="Chọn chức năng tài khoản">
+          <button class="filter" type="button" data-account-mode="login" aria-pressed="true">Đăng nhập</button>
+          <button class="filter" type="button" data-account-mode="register" aria-pressed="false">Tạo tài khoản</button>
+        </div>
+
+        <form id="login-form" data-account-form="login">
+          <div class="form-field"><label for="login-email">Email</label><input id="login-email" name="email" type="email" autocomplete="username" required maxlength="254"></div>
+          <div class="form-field"><label for="login-password">Mật khẩu</label><input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="128"></div>
+          <button class="button button-orange wide-button" type="submit">Đăng nhập</button>
+        </form>
+
+        <form id="register-form" data-account-form="register" hidden>
+          <div class="form-field"><label for="register-name">Họ và tên</label><input id="register-name" name="name" autocomplete="name" required maxlength="100"></div>
+          <div class="form-field"><label for="register-email">Email</label><input id="register-email" name="email" type="email" autocomplete="username" required maxlength="254"></div>
+          <div class="form-field"><label for="register-password">Mật khẩu</label><input id="register-password" name="password" type="password" autocomplete="new-password" required minlength="15" maxlength="128" aria-describedby="register-password-hint"><small id="register-password-hint">Dùng ít nhất 15 ký tự.</small></div>
+          <div class="form-field"><label for="register-confirm">Nhập lại mật khẩu</label><input id="register-confirm" name="confirm" type="password" autocomplete="new-password" required maxlength="128"></div>
+          <button class="button button-orange wide-button" type="submit">Tạo tài khoản khách</button>
+        </form>
+
+        <button class="text-button setup-link" type="button" id="admin-setup-link" data-account-mode="setup" aria-pressed="false" hidden>Thiết lập quản trị lần đầu</button>
+      </div>
+
+      <form id="setup-form" data-account-form="setup" hidden>
+        <h2>Thiết lập quản trị lần đầu</h2>
+        <p class="support-note">Nhập mã hiển thị trong cửa sổ chạy website và chọn mật khẩu của bạn.</p>
+        <div class="form-field"><label for="setup-code">Mã thiết lập</label><input id="setup-code" name="code" type="password" autocomplete="off" required maxlength="24"></div>
+        <div class="form-field"><label for="setup-name">Họ và tên</label><input id="setup-name" name="name" autocomplete="name" required maxlength="100"></div>
+        <div class="form-field"><label for="setup-email">Email quản trị</label><input id="setup-email" name="email" type="email" autocomplete="username" required maxlength="254"></div>
+        <div class="form-field"><label for="setup-password">Mật khẩu</label><input id="setup-password" name="password" type="password" autocomplete="new-password" required minlength="15" maxlength="128" aria-describedby="setup-password-hint"><small id="setup-password-hint">Dùng ít nhất 15 ký tự.</small></div>
+        <div class="form-field"><label for="setup-confirm">Nhập lại mật khẩu</label><input id="setup-confirm" name="confirm" type="password" autocomplete="new-password" required maxlength="128"></div>
+        <button class="button button-orange wide-button" type="submit">Tạo tài khoản admin</button>
+        <button class="text-button setup-link" type="button" id="back-to-login">Về đăng nhập</button>
+      </form>
+
+      <div id="account-profile" hidden>
+        <div class="profile-identity">
+          <span class="profile-avatar" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4 20v-1a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v1"/></svg></span>
+          <div>
+            <h2 id="profile-name"></h2>
+            <p id="profile-email"></p>
+            <p class="profile-role" id="profile-role"></p>
+          </div>
+        </div>
+        <div class="profile-actions">
+          <a class="button button-outline" href="theo-doi-yeu-cau.html">Yêu cầu của tôi</a>
+          <a class="button button-orange" id="profile-admin-link" href="admin.html" hidden>Mở trang quản trị</a>
+          <a class="button button-outline" href="san-pham.html">Đến cửa hàng</a>
+          <button class="button button-outline" type="button" id="logout">Đăng xuất</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#181511">
+  <title>Quản trị · BTEC IC Club</title>
+  <link rel="icon" href="assets/btec-ic-logo.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="account-icon.js" defer></script>
+  <script src="request-thread.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#noi-dung">Đến nội dung chính</a>
+  <div class="location-bar"><div class="container location-content"><a class="location-link" href="index.html#dia-chi">BTEC FPT · Cần Thơ</a><span>BTEC IC Club</span></div></div>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="index.html" aria-label="Vi mạch BTEC, trang chủ">
+        <img src="assets/btec-ic-logo.png" alt="" width="60" height="45">
+        <span class="brand-text"><strong>Vi mạch BTEC</strong><span>BTEC IC CLUB</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="index.html">Trang chủ</a>
+        <a href="san-pham.html">Cửa hàng</a>
+        <a href="ho-tro-ky-thuat.html">Hỗ trợ kỹ thuật</a>
+        <a href="dat-lam-rieng.html">Đặt làm riêng</a>
+        <a href="tai-khoan.html">Tài khoản</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container admin-page" id="noi-dung">
+    <div class="admin-heading">
+      <div>
+        <h1>Trang quản trị</h1>
+        <p>Quản lý đơn đặt hàng, danh mục sản phẩm và tài khoản khách hàng.</p>
+      </div>
+      <div class="admin-heading-actions">
+        <a class="button button-outline" href="san-pham.html">Xem cửa hàng</a>
+        <a class="button button-outline" href="#yeu-cau-lam-rieng" id="admin-request-link" hidden>Yêu cầu khách hàng <span class="admin-request-badge" id="admin-new-request-count" hidden></span></a>
+      </div>
+    </div>
+    <p id="admin-status" class="account-status" role="status"></p>
+    <p id="admin-local" hidden>Mở website bằng <a class="support-topic-link" href="http://127.0.0.1:3000/admin.html">máy chủ trên máy này</a> để vào trang quản trị.</p>
+    <noscript><p>Bật JavaScript để sử dụng trang quản trị.</p></noscript>
+    <dl class="admin-stats" id="admin-stats" hidden>
+      <div><dt>Đơn hàng mới</dt><dd id="stat-new-orders">0</dd></div>
+      <div><dt>Sản phẩm</dt><dd id="stat-products">0</dd></div>
+      <div><dt>Đang hiển thị</dt><dd id="stat-visible">0</dd></div>
+      <div><dt>Cần báo giá</dt><dd id="stat-quotes">0</dd></div>
+      <div id="admin-customer-stat" hidden><dt>Khách đăng ký</dt><dd id="stat-customers">0</dd></div>
+    </dl>
+    <div class="admin-workspace" id="admin-workspace" hidden>
+      <section class="admin-panel admin-orders-panel" id="admin-orders-panel" aria-labelledby="admin-orders-title">
+        <div class="admin-panel-title admin-orders-header">
+          <div class="admin-orders-heading">
+            <h2 id="admin-orders-title">Đơn đặt hàng <span id="admin-order-count"></span></h2>
+            <span class="admin-live-pill" id="admin-live-pill" hidden><span class="admin-live-dot" aria-hidden="true"></span>Nhận đơn trực tiếp</span>
+          </div>
+          <div class="admin-orders-tools">
+            <button class="text-button" type="button" id="admin-notify-btn" hidden>Bật thông báo trình duyệt</button>
+            <button class="text-button" type="button" id="admin-order-reload">Tải lại đơn hàng</button>
+          </div>
+        </div>
+        <div class="admin-filters">
+          <label class="form-field">Tìm mã đơn, tên, SĐT hoặc địa chỉ<input type="search" id="admin-order-search" placeholder="DH-0001, tên khách, SĐT, địa chỉ…"></label>
+          <label class="form-field">Trạng thái đơn
+            <select id="admin-order-filter">
+              <option value="all">Tất cả</option>
+              <option value="new">Mới</option>
+              <option value="confirmed">Đã xác nhận</option>
+              <option value="completed">Hoàn tất</option>
+              <option value="cancelled">Đã hủy</option>
+            </select>
+          </label>
+        </div>
+        <p class="support-note" id="admin-orders-empty" hidden>Chưa có đơn đặt hàng.</p>
+        <div class="custom-admin-list" id="admin-orders"></div>
+      </section>
+      <section class="admin-panel" aria-labelledby="admin-products-title">
+        <div class="admin-panel-title">
+          <h2 id="admin-products-title">Sản phẩm</h2>
+          <button class="text-button" type="button" id="admin-reload">Tải lại danh sách</button>
+        </div>
+        <p class="support-note">Để trống giá nếu sản phẩm cần liên hệ báo giá.</p>
+        <details class="admin-create" id="admin-create">
+          <summary>Thêm sản phẩm CLB</summary>
+          <div id="admin-create-form"></div>
+        </details>
+        <div class="admin-filters">
+          <label class="form-field">Tìm theo tên<input type="search" id="admin-search" placeholder="Tên sản phẩm…"></label>
+          <label class="form-field">Trạng thái
+            <select id="admin-filter">
+              <option value="all">Tất cả</option>
+              <option value="visible">Đang hiển thị</option>
+              <option value="hidden">Đang ẩn</option>
+              <option value="quote">Cần báo giá</option>
+            </select>
+          </label>
+        </div>
+        <p class="support-note" id="admin-products-empty" hidden>Không có sản phẩm phù hợp với bộ lọc.</p>
+        <div id="admin-products"></div>
+      </section>
+      <section class="admin-panel" id="admin-customer-panel" aria-labelledby="admin-customers-title" hidden>
+        <h2 id="admin-customers-title">Tài khoản khách <span id="admin-customer-count"></span></h2>
+        <p class="support-note" id="admin-customers-empty" hidden>Chưa có khách đăng ký tài khoản.</p>
+        <ul class="admin-customers" id="admin-customers"></ul>
+      </section>
+      <section class="admin-panel admin-custom-requests" id="yeu-cau-lam-rieng" aria-labelledby="admin-custom-title">
+        <div class="admin-panel-title">
+          <h2 id="admin-custom-title">Yêu cầu khách hàng <span id="admin-request-count"></span></h2>
+          <button class="text-button" type="button" id="admin-custom-reload">Tải lại yêu cầu</button>
+        </div>
+        <div class="admin-filters">
+          <label class="form-field">Loại yêu cầu
+            <select id="admin-request-kind"><option value="">Tất cả</option><option value="custom">Đặt làm riêng</option><option value="support">Hỗ trợ kỹ thuật</option></select>
+          </label>
+          <label class="form-field">Trạng thái
+            <select id="admin-request-filter"><option value="">Tất cả</option><option value="new">Mới</option><option value="in_progress">Đang trao đổi</option><option value="completed">Hoàn tất</option></select>
+          </label>
+        </div>
+        <p class="support-note" id="admin-request-status" role="status"></p>
+        <p class="support-note" id="admin-requests-empty" hidden>Chưa có yêu cầu.</p>
+        <div class="custom-admin-list" id="admin-requests"></div>
+      </section>
+    </div>
+  </main>
+  <dialog class="request-delete-dialog" id="request-delete-dialog" aria-labelledby="request-delete-title" aria-describedby="request-delete-description">
+    <form id="request-delete-form">
+      <h2 id="request-delete-title">Xóa yêu cầu?</h2>
+      <p id="request-delete-description"></p>
+      <div class="request-delete-actions">
+        <button type="button" class="button button-outline" data-cancel-delete autofocus>Hủy</button>
+        <button type="submit" class="button button-danger">Xóa yêu cầu</button>
+      </div>
+      <p class="admin-row-status" role="status"></p>
+    </form>
+  </dialog>
+  <template id="admin-order-template">
+    <article class="custom-admin-card order-admin-card">
+      <div class="order-card-head">
+        <p class="product-category" data-order-code></p>
+        <span class="order-badge" data-order-badge></span>
+      </div>
+      <h3 data-order-customer></h3>
+      <p class="support-note" data-order-meta></p>
+      <p class="order-admin-address" data-order-address></p>
+      <ul class="order-admin-items" data-order-items></ul>
+      <div class="order-admin-total"><span>Tạm tính</span><strong data-order-total></strong></div>
+      <p class="custom-admin-description" data-order-note hidden></p>
+      <form class="custom-admin-form">
+        <label class="form-field">Trạng thái
+          <select name="status">
+            <option value="new">Mới</option>
+            <option value="confirmed">Đã xác nhận</option>
+            <option value="completed">Hoàn tất</option>
+            <option value="cancelled">Đã hủy</option>
+          </select>
+        </label>
+        <button type="submit" class="button button-outline">Lưu</button>
+        <p class="admin-row-status" role="status"></p>
+      </form>
+    </article>
+  </template>
+  <template id="admin-request-template">
+    <article class="custom-admin-card">
+      <div class="request-card-head">
+        <p class="product-category" data-request-code></p>
+        <button type="button" class="text-button request-delete-button" data-delete-request>Xóa yêu cầu</button>
+      </div>
+      <h3 data-request-subject></h3>
+      <p class="support-note" data-request-summary></p>
+      <p class="custom-admin-description" data-request-description></p>
+      <a class="support-topic-link" data-request-reference target="_blank" rel="noopener noreferrer" hidden>Xem mẫu tham khảo</a>
+      <form class="custom-admin-form">
+        <label class="form-field">Trạng thái
+          <select name="status">
+            <option value="new">Mới</option>
+            <option value="in_progress">Đang trao đổi</option>
+            <option value="completed">Hoàn tất</option>
+          </select>
+        </label>
+        <button type="submit" class="button button-outline">Lưu</button>
+        <p class="admin-row-status" role="status"></p>
+      </form>
+      <details class="admin-thread">
+        <summary>Trao đổi và phản hồi <span data-request-messages-count></span></summary>
+        <div class="thread-log" data-request-messages role="log" aria-label="Các phản hồi"></div>
+        <form class="track-reply" data-staff-reply>
+          <label class="form-field">Phản hồi cho khách
+            <textarea name="body" maxlength="1400" rows="3" required></textarea>
+          </label>
+          <button type="submit" class="button button-orange" disabled>Gửi phản hồi</button>
+        </form>
+        <div class="track-actions">
+          <button type="button" class="text-button" data-copy-track hidden>Sao chép liên kết của khách</button>
+          <a class="support-topic-link" data-open-track target="_blank" rel="noopener noreferrer" hidden>Mở liên kết theo dõi</a>
+        </div>
+        <p class="admin-row-status" data-thread-status role="status"></p>
+      </details>
+    </article>
+  </template>
+  <template id="admin-product-template">
+    <form class="admin-product">
+      <label class="form-field">
+        Tên sản phẩm
+        <input name="name" required maxlength="120">
+      </label>
+      <label class="form-field">
+        Giá (₫)
+        <input name="price" type="number" inputmode="numeric" min="0" max="999999999" step="1" placeholder="Báo giá">
+      </label>
+      <label class="admin-visible"><input name="visible" type="checkbox"> Hiện trên cửa hàng</label>
+      <details class="admin-product-details">
+        <summary>Ảnh và mô tả</summary>
+        <img class="admin-thumb" alt="" width="72" height="54" loading="lazy" hidden>
+        <label class="form-field">Mô tả ngắn<input name="summary" maxlength="180"></label>
+        <label class="form-field">Chi tiết sản phẩm<textarea name="details" rows="3" maxlength="1200"></textarea></label>
+        <label class="form-field">Ảnh sản phẩm
+          <input name="image" type="file" accept="image/png,image/jpeg,image/webp">
+          <small>PNG, JPG hoặc WebP, tối đa 2 MB.</small>
+        </label>
+      </details>
+      <button class="button button-orange" type="submit">Lưu</button>
+      <p class="admin-row-status" role="status"></p>
+    </form>
+  </template>
+  <div class="toast" id="admin-toast" role="status" aria-live="polite"></div>
+</body>
+</html>

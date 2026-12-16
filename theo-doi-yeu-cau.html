@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181511">
+  <title>Theo dõi yêu cầu · BTEC IC Club</title>
+  <link rel="icon" href="assets/btec-ic-logo.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="account-icon.js" defer></script>
+  <script src="request-thread.js" defer></script>
+  <script src="theo-doi-yeu-cau.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#noi-dung">Đến nội dung chính</a>
+  <div class="location-bar"><div class="container location-content"><a class="location-link" href="index.html#dia-chi">BTEC FPT · Cần Thơ</a><span>BTEC IC Club</span></div></div>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="index.html" aria-label="Vi mạch BTEC, trang chủ">
+        <img src="assets/btec-ic-logo.png" alt="" width="60" height="45">
+        <span class="brand-text"><strong>Vi mạch BTEC</strong><span>BTEC IC CLUB</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="index.html">Trang chủ</a><a href="san-pham.html">Cửa hàng</a>
+        <a href="ho-tro-ky-thuat.html">Hỗ trợ kỹ thuật</a>
+        <a href="dat-lam-rieng.html">Đặt làm riêng</a><a href="tai-khoan.html">Tài khoản</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container account-page" id="noi-dung">
+    <section class="account-card track-card" aria-labelledby="track-title">
+      <h1 id="track-title">Theo dõi yêu cầu</h1>
+      <p id="track-status" class="account-status" role="status"></p>
+      <noscript><p>Bật JavaScript để xem yêu cầu.</p></noscript>
+      <section id="track-own" hidden aria-labelledby="track-own-title">
+        <h2 id="track-own-title">Yêu cầu của tôi</h2>
+        <p class="support-note" id="track-own-hint"></p>
+        <div id="track-own-list" class="track-own-list"></div>
+      </section>
+      <section id="track-detail" hidden aria-labelledby="track-subject">
+        <div class="track-heading">
+          <div>
+            <p class="product-category" id="track-code"></p>
+            <h2 id="track-subject"></h2>
+          </div>
+          <span class="order-badge" id="track-state"></span>
+        </div>
+        <h3>Trao đổi với CLB</h3>
+        <div class="thread-log" id="track-messages" role="log" aria-label="Các phản hồi"></div>
+        <form class="track-reply" id="track-reply">
+          <div class="form-field">
+            <label for="track-body">Tin nhắn của bạn</label>
+            <textarea id="track-body" name="body" rows="3" maxlength="1400" required></textarea>
+          </div>
+          <button class="button button-orange" type="submit">Gửi phản hồi cho CLB</button>
+        </form>
+        <div class="track-actions">
+          <button type="button" class="text-button" id="track-refresh">Tải phản hồi mới</button>
+          <button type="button" class="text-button" id="track-copy">Sao chép liên kết riêng</button>
+          <a class="support-topic-link" href="theo-doi-yeu-cau.html">Yêu cầu của tôi</a>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
